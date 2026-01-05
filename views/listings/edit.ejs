@@ -1,0 +1,38 @@
+<% layout('layouts/boilerplate') %>
+
+<h3>Edit your Listing</h3>
+<form method="POST" action="/listings/<%= listing._id %>?_method=PUT">
+
+    <div class="mb-3">
+        <label class="form-label">Title</label>
+        <input name="listing[title]" value="<%= listing.title %>" type="text" class="form-control">
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Description</label>
+        <textarea name="listing[description]" class="form-control"><%= listing.description %></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Image URL</label>
+        <input name="listing[image][url]" value="<%= listing.image && listing.image.url ? listing.image.url : '' %>" type="text" placeholder="image URL" class="form-control">
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Price</label>
+        <input name="listing[price]" value="<%= listing.price %>" type="number" class="form-control">
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Country</label>
+        <input name="listing[country]" value="<%= listing.country %>" type="text" class="form-control">
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Location</label>
+        <input name="listing[location]" value="<%= listing.location %>" type="text" class="form-control">
+    </div>
+
+    <button type="submit" class="btn btn-primary">Edit</button>
+
+</form>
